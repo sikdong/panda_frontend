@@ -17,8 +17,8 @@ export default function App() {
       </div>}
       <Routes>
         <Route path="/" element={<MapListingPage />} />
-        <Route path="/sublss" element={<CreateListingPage />} />
-        <Route path="/sublss/:listingId" element={<CreateListingPage />} />
+        <Route path="/sublssadimin" element={<CreateListingPage />} />
+        <Route path="/sublssadimin/:listingId" element={<CreateListingPage />} />
         <Route path="/panda/admin/listings" element={<AdminListingPage />} />
         <Route path="/admin/dau" element={<AdminAnalyticsPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
