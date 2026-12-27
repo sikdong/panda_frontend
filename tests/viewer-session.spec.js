@@ -107,7 +107,18 @@ function installMockNaverMaps() {
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(installMockNaverMaps);
 
-  await page.route("**/api/v1/listings/unsold", async (route) => {
+  await page.route("**/api/v1/map-access/session", (route) =>
+    route.fulfill({ json: { authorized: true } })
+  );
+
+  await page.route("**/api/v1/map/listings/recent-viewed?*", (route) =>
+    route.fulfill({ json: [] })
+  );
+  await page.route("**/api/v1/map/listings/101/view", (route) =>
+    route.fulfill({ status: 204 })
+  );
+
+  await page.route("**/api/v1/map/listings/unsold", async (route) => {
     await route.fulfill({
       status: 200,
       contentType: "application/json",
@@ -115,7 +126,7 @@ test.beforeEach(async ({ page }) => {
     });
   });
 
-  await page.route("**/api/v1/listings/101/viewer-presence", async (route) => {
+  await page.route("**/api/v1/map/listings/101/viewer-presence**", async (route) => {
     if (route.request().method() === "POST") {
       await route.fulfill({
         status: 200,
@@ -137,7 +148,7 @@ test.beforeEach(async ({ page }) => {
     await route.fallback();
   });
 
-  await page.route("**/api/v1/listings/101/viewer-count**", async (route) => {
+  await page.route("**/api/v1/map/listings/101/viewer-count**", async (route) => {
     await route.fulfill({
       status: 200,
       contentType: "application/json",
@@ -145,7 +156,7 @@ test.beforeEach(async ({ page }) => {
     });
   });
 
-  await page.route("**/api/v1/listings/101", async (route) => {
+  await page.route("**/api/v1/map/listings/101", async (route) => {
     await route.fulfill({
       status: 200,
       contentType: "application/json",

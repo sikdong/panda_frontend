@@ -1,4 +1,5 @@
 .env.example
 node_modules/
+.codex-cache/
 dist/
 log.code-workspace

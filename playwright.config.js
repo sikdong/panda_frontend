@@ -5,12 +5,18 @@ export default defineConfig({
   timeout: 30000,
   use: {
     baseURL: "http://localhost:5173",
-    headless: true
+    headless: true,
+    launchOptions: {
+      executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH
+    }
   },
   webServer: {
-    command: "npm.cmd run dev -- --host localhost --port 5173",
+    command: "npm run dev -- --host localhost --port 5173 --strictPort",
     url: "http://localhost:5173",
-    reuseExistingServer: true,
+    env: {
+      VITE_API_BASE_URL: "http://localhost:9111",
+      VITE_NAVER_MAP_CLIENT_ID: "panda-local-test"
+    },
     timeout: 30000
   }
 });
